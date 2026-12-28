@@ -1,28 +1,32 @@
 # Aleksandr Gvindiaev
 
-**Software engineer in Las Vegas, Nevada · Backend and full-stack development**
+**Software engineer · Backend and full-stack development · Las Vegas, NV**
 
-I build Node.js services and API integrations. My experience also includes TypeScript, React, authentication workflows, AWS operations, and production troubleshooting. I work part-time at Anunnak, supporting an AI-powered platform and its delivery workflows.
+I build Node.js and TypeScript services, connect them to React interfaces and support deployments on AWS. At Anunnak, I work part-time on an AI automation platform, reviewing pull requests, supporting CI/CD and troubleshooting production issues.
 
-## Shipment Events API | TypeScript and Node.js
+## Selected projects
 
-I built an HTTP API for recording shipment scans. When two identical requests arrive at once, the service records the event once and returns the original result on retry. A typed transition table defines which status changes are allowed. Integration tests exercise these rules against a running Node.js server.
+### [Shipment Events API](https://github.com/Alexg7707/shipment-events-api) · TypeScript, Node.js
 
-[Explore the project and try the retry example](https://github.com/Alexg7707/shipment-events-api) · [TypeScript source](https://github.com/Alexg7707/shipment-events-api/blob/main/src/shipments.ts) · [HTTP tests](https://github.com/Alexg7707/shipment-events-api/blob/main/test/api.test.js) · [CI results](https://github.com/Alexg7707/shipment-events-api/actions/workflows/ci.yml)
+A scanner can lose its connection after a shipment event reaches the server. I built an API that accepts a retry without adding a second event. Even after a later scan, replaying the first event returns its original sequence number. Reusing the same ID for a different status returns `409 Conflict`.
 
-## Vector Trans | Logistics request portal
+[Try the retry example](https://github.com/Alexg7707/shipment-events-api#try-a-retry) · [Event model](https://github.com/Alexg7707/shipment-events-api/blob/main/src/shipments.ts) · [HTTP tests](https://github.com/Alexg7707/shipment-events-api/blob/main/test/api.test.js) · [CI](https://github.com/Alexg7707/shipment-events-api/actions/workflows/ci.yml)
 
-I built a logistics demo that takes a shipment request from a browser form to a Telegram chat. The Node.js endpoint validates the request and waits for Telegram to confirm delivery before the browser shows success. If delivery fails, the form keeps the user's input. The demo has a Russian interface and an English setup guide.
+### [Vector Trans](https://github.com/Alexg7707/vector-trans) · JavaScript, Node.js, Vercel
 
-[Try the live demo](https://vector-trans.vercel.app) · [Read the request handler](https://github.com/Alexg7707/vector-trans/blob/main/request.js) · [See the tests](https://github.com/Alexg7707/vector-trans/blob/main/request.test.js) · [View CI runs](https://github.com/Alexg7707/vector-trans/actions/workflows/ci.yml)
+This logistics demo routes a shipping request from a browser form to Telegram. The form keeps the customer's input until Telegram confirms delivery. The tests simulate network failures, rejected messages and rate limits without sending real requests.
 
-**Try it locally:** Clone [vector-trans](https://github.com/Alexg7707/vector-trans) and run `npm test` with Node.js 22 or later. The tests simulate Telegram responses, so you can inspect delivery failures without credentials.
+[Live demo in Russian](https://vector-trans.vercel.app/) · [Request handler](https://github.com/Alexg7707/vector-trans/blob/main/request.js) · [Delivery tests](https://github.com/Alexg7707/vector-trans/blob/main/request.test.js) · [CI](https://github.com/Alexg7707/vector-trans/actions/workflows/ci.yml)
+
+### [Health Factory](https://github.com/Alexg7707/health-factory) · TypeScript, Playwright, Docker
+
+I designed and built an English-language magazine with a meal planner and a weekly habit journal. Entries stay in the reader's browser. Playwright tests cover saving and clearing entries and check all seven pages at five screen widths.
+
+[Read the magazine](https://alexg7707.github.io/health-factory/) · [Try the journal](https://alexg7707.github.io/health-factory/journal.html) · [Browser tests](https://github.com/Alexg7707/health-factory/blob/main/tests-browser/magazine.spec.mjs) · [CI](https://github.com/Alexg7707/health-factory/actions)
 
 ## Other engineering work
 
-| Project | What I worked on |
-| --- | --- |
-| **Anunak** · private Node.js service | Health and readiness endpoints for a running service, Prometheus-format metrics, and a bounded history of HTTP requests. Tests cover shutdown and what happens to older entries when the history fills up. |
-| **Patient Call Lab** · Python prototype | A LiveKit-based voice testing tool that pairs timestamped transcripts with audio so a reviewer can replay the relevant moment in a conversation. |
+- **Anunak** — A private Node.js service with health and readiness endpoints, Prometheus metrics, bounded request history and graceful shutdown.
+- **Patient Call Lab** — A Python and LiveKit prototype that pairs audio with timestamped transcripts so a reviewer can replay a specific moment in a call.
 
 [Connect on LinkedIn](https://www.linkedin.com/in/aleksandr-gvindiaev-021341420/)
